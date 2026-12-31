@@ -124,6 +124,21 @@ class Readers(unittest.TestCase):
         self.assertEqual(run.call_count, 1)
         self.assertNotIn("input", run.call_args.kwargs)
 
+    def test_only_the_official_endpoint_is_accepted(self):
+        for url in ("https://api.anthropic.com", "https://api.anthropic.com/"):
+            with patch.dict(os.environ, {"ANTHROPIC_BASE_URL": url}):
+                self.assertEqual(reader.preview("reader", "It fit.")["excerpt"], "It fit.")
+        for key, url in [("ANTHROPIC_BASE_URL", "http://api.anthropic.com"),
+                         ("ANTHROPIC_BASE_URL", "https://api.anthropic.com.example.invalid"),
+                         ("ANTHROPIC_BASE_URL", "https://api.anthropic.com@example.invalid"),
+                         ("ANTHROPIC_BASE_URL", "https://api.anthropic.com/proxy"),
+                         ("ANTHROPIC_BASE_URL", ""),
+                         ("ANTHROPIC_OTHER_URL", "https://api.anthropic.com"),
+                         ("CLAUDE_CODE_USE_BEDROCK", "1")]:
+            with self.subTest(key=key, url=url), patch.dict(os.environ, {key: url}):
+                with self.assertRaises(ValueError):
+                    reader.preview("reader", "It fit.")
+
     def test_invalid_input(self):
         for text in (" ", "x" * 12001, "bad\x00"):
             with self.assertRaises(ValueError):

@@ -24,9 +24,11 @@ class DeliveryUnknown(Exception):
 
 
 def first_party():
+    # The Claude desktop app sets the official endpoint itself. Refuse any other value.
     if any(key.startswith("CLAUDE_CODE_USE_") or
-           (key.startswith("ANTHROPIC_") and key.endswith(("_URL", "_HOST")))
-           for key in os.environ):
+           (key.startswith("ANTHROPIC_") and key.endswith(("_URL", "_HOST")) and
+            (key, value.rstrip("/")) != ("ANTHROPIC_BASE_URL", "https://api.anthropic.com"))
+           for key, value in os.environ.items()):
         raise ValueError("Custom provider settings are unsupported")
 
 
@@ -83,7 +85,8 @@ def main():
     except DeliveryUnknown:
         parser.exit(3, "Excerpt may have been sent. No usable review. Ask before retrying.\n")
     except (OSError, ValueError, AttributeError, subprocess.SubprocessError):
-        parser.error("Excerpt not sent. Check input, approval ID and first-party Claude login.")
+        parser.error("Excerpt not sent. Check input, approval ID, first-party Claude login "
+                     "and any custom provider settings.")
 
 
 if __name__ == "__main__":

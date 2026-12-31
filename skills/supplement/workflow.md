@@ -4,7 +4,7 @@ Start with a single coach and no saved preferences. For either option, check tha
 
 ## Fresh read and challenge
 
-The optional [reader](scripts/reader.py) launches a new Claude Code process per request. Requires an authenticated first-party Anthropic Claude CLI supporting the flags in this script. Tested with 2.1.358. This is a separate AI call, not a human or evidence of model diversity. Usage limits and costs can apply. It uses an empty working directory, safe mode, no built-in tools, strict MCP configuration, a custom system prompt and no session persistence. It is not a sandbox. Provider and managed settings may still apply. Skip on unknown providers, untrusted configurations or if confidentiality requirements cannot be met.
+The optional [reader](scripts/reader.py) launches a new Claude Code process per request. Requires an authenticated first-party Anthropic Claude CLI supporting the flags in this script. Tested with 2.1.358. This is a separate AI call, not a human or evidence of model diversity. Usage limits and costs can apply. It uses an empty working directory, safe mode, no built-in tools, strict MCP configuration, a custom system prompt and no session persistence. It is not a sandbox. Provider and managed settings may still apply. The official Anthropic endpoint set by the Claude desktop app is accepted. Any other endpoint is refused. Skip on unknown providers, untrusted configurations or if confidentiality requirements cannot be met.
 
 1. **Reader** gets just the redacted excerpt. Leave out the conversation, writer profile, previous findings and any explanation of intent. Run the local preview first.
    ```sh

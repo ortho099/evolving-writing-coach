@@ -4,6 +4,8 @@
 
 **Can a reader understand what you meant without hearing your explanation first?**
 
+![Four pictures, left to right. 1. A writer tells a robot the key point, a gold star. The robot gets it, but the star is missing from the page. 2. The writer is gone. A different robot sees only the page and is lost. 3. The writer adds the star to the page. 4. A third robot reads the page alone and gets it.](docs/flow.svg)
+
 This Claude Code and Codex skill asks questions, spots up to three places where a reader might get lost, and checks the same points after you revise. You write every sentence.
 
 ## A two-minute experiment

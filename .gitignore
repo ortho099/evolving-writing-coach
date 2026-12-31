@@ -1,0 +1,18 @@
+# Publish only the reviewed project files.
+*
+!/.gitignore
+!/README.md
+!/README.zh-Hant.md
+!/LICENSE
+!/skills/
+!/skills/supplement/
+!/skills/supplement/SKILL.md
+!/skills/supplement/scripts/
+!/skills/supplement/scripts/check.py
+!/tests/
+!/tests/test_check.py
+!/tests/scenarios.md
+!/skills/supplement/scripts/reader.py
+!/skills/supplement/scripts/preferences.py
+!/skills/supplement/workflow.md
+!/tests/test_coaching.py
